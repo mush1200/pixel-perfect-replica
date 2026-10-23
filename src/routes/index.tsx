@@ -30,7 +30,7 @@ function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }
     const el = ref.current;
     if (!el) return;
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) {
+      if (e?.isIntersecting) {
         el.classList.add("is-visible");
         io.disconnect();
       }
